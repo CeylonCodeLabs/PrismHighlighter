@@ -1,0 +1,68 @@
+{
+  "name": "prism-highlighter",
+  "displayName": "Prism Highlighter",
+  "description": "A visually stunning multi-color text highlighter. Select text or place your cursor, pick a premium color from a glassmorphic palette, and highlight all occurrences instantly with real-time selection tracking.",
+  "version": "1.0.0",
+  "publisher": "CeylonCodeLabs",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CeylonCodeLabs/PrismHighlighter.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "texthighlighter.showPalette",
+        "title": "Highlight Selected Text..."
+      },
+      {
+        "command": "texthighlighter.clearAll",
+        "title": "Clear All Highlights"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "texthighlighter.showPalette",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+ctrl+h"
+      },
+      {
+        "command": "texthighlighter.clearAll",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+ctrl+c"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "texthighlighter.showPalette",
+          "group": "navigation@1"
+        },
+        {
+          "command": "texthighlighter.clearAll",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.21.3",
+    "typescript": "^5.4.5"
+  }
+}
